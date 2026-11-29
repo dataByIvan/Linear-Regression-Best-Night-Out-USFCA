@@ -10,7 +10,7 @@ from sklearn.metrics import mean_squared_error, r2_score
 
 
 #read in data
-name = "renamed.csv" # fill in the blank
+name = "data/archive/renamed.csv" # fill in the blank
 df = pd.read_csv(name)
 
 if('Timestamp' in df.columns):
