@@ -1,0 +1,30 @@
+---
+title: "FinalPresentation"
+author: "Joshua Lucas Lopez"
+date: "2026-11-28"
+output: html_document
+---
+
+```{r}
+delta_data <- read.csv("Delta_Final.csv", header = TRUE)
+```
+
+```{r}
+install.packages("glmnet", repos='http://cran.us.r-project.org')
+install.packages("ISLR", repos='http://cran.us.r-project.org')
+library(glmnet, quietly = TRUE)
+library(ISLR, quietly = TRUE)
+```
+
+```{r}
+DeltaOLS <- lm(ΔY~ ., data = Delta_Final)
+summary(DeltaOLS)
+```
+
+```{r}
+absOLS <- lm(ΔY ~ abs(ΔBudget) + abs(ΔDuration) + abs(ΔGroup) + abs(ΔLocations) + abs(ΔAlcohol) + abs(ΔSubstance), data = Delta_Final)
+summary(absOLS) 
+# R^2 comes out to 4.25% explained
+# Only predictor that came close to being possibly significant was group size.
+```
+
