@@ -245,6 +245,7 @@ which(rowSums(global_is_influential[, 1:3]) >= 2)
 #
 # Run this block after the library() lines. It does not depend on the 1st or
 # 2nd blocks.
+# Coding agent support was used.
 ###############################################################################
 NoNbhdDF <- read.csv("data/actual/actual_clean.csv", header = TRUE)
 NoNbhdDF <- NoNbhdDF[, names(NoNbhdDF) != "neighborhood"]  # <-- neighborhood dropped here
