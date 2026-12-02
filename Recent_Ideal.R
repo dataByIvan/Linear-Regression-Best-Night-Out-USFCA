@@ -181,3 +181,9 @@ final.model <- glmnet(x, y, alpha = 1, lambda = Ideal_best.lambda)
 Coef.Lasso <- coef(final.model)[1:63,]
 Coef.Lasso
 which(Coef.Lasso > 0 | Coef.Lasso < 0) #Only the intercept matters fck me
+Ideal_OLS_pred <- predict(TempOLS)
+Ideal_y <- rep(10, times = 105)
+Ideal_y_residuals <- Ideal_y - Ideal_OLS_pred
+plot(Ideal_OLS_pred, Ideal_y_residuals)
+mspe.RecentOLS.on.Ideal <- mean((Ideal_y_residuals)^2) #6.4 so low accuracy
+cor(Ideal_OLS_pred, Ideal_y_residuals)
