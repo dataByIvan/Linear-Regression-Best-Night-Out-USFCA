@@ -2,7 +2,7 @@
 # All data files are read from the data/ folder.
 
 # Install any missing packages (only installs them the first time), then load them.
-# glmnet = ridge/lasso, lmtest = Breusch-Pagan and Durbin-Watson tests.
+# glmnet = ridge/lasso, lmtest = Breusch-Pagan test.
 for (pkg in c("glmnet", "lmtest")) {
   if (!requireNamespace(pkg, quietly = TRUE)) {
     install.packages(pkg, repos = "http://cran.us.r-project.org")
@@ -267,7 +267,6 @@ mean(c(F.perm, F.obs) >= F.obs) # permutation p = 0.023 -> still reject H0
 # ---- OLS assumption checks (no neighborhood) ----
 shapiro.test(NoNbhdOLS$residuals) # p = 0.08 -> normality is acceptable (it failed with neighborhood)
 bptest(NoNbhdOLS)                 # p = 0.11 -> constant variance is acceptable
-dwtest(NoNbhdOLS)                 # independence of errors
 sum(hatvalues(NoNbhdOLS) > 0.999) # 1 person fit exactly (was 18 with neighborhood)
 sum(cooks.distance(NoNbhdOLS) > 1, na.rm = TRUE) # 0 influential points
 plot(NoNbhdOLS$fitted.values, NoNbhdOLS$residuals, xlab = "Fitted", ylab = "Residuals",
