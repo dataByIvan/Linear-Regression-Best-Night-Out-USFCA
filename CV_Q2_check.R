@@ -24,6 +24,7 @@
 #
 # Run from the root of the repo (the folder that contains data/).
 # Takes about 1-2 minutes.
+# Coding agent was used. 
 ###############################################################################
 
 if (!requireNamespace("glmnet", quietly = TRUE)) {
